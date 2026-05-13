@@ -16,6 +16,7 @@
             <!--  ! ----------- Icons  Heart ! ----------- ....  -->
             <div class="absolute top-2 right-2 flex flex-col gap-2">
               <button
+                (click)="addProductWhishList(product._id)"
                 class="w-10 h-10 bg-white shadow-sm border border-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-emerald-600 hover:text-white transition-all"
               >
                 <i class="far fa-heart"></i>
@@ -80,6 +81,7 @@
               </div>
 
               <button
+                (click)="addProduct(product._id)"
                 class="w-10 h-10 bg-emerald-600 text-white rounded-lg flex items-center justify-center hover:bg-emerald-700 transition-colors shadow-sm active:scale-95"
               >
                 <i class="fas fa-plus"></i>

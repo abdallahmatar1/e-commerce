@@ -35,7 +35,7 @@
         >Home</a
       >
       <a
-        routerLink="/Shop"
+        routerLink="/shop"
         routerLinkActive="text-primary"
         class="font-medium text-gray-700 transition-colors hover:text-emerald-600"
         >Shop</a
@@ -53,20 +53,22 @@
           <ul class="py-2 text-sm text-gray-700">
             <li>
               <a
-                routerLink="/Categories"
+                routerLink="/categories"
                 routerLinkActive="text-primary"
                 class="block px-4 py-2 hover:bg-emerald-50 hover:text-emerald-600"
                 >All Categories</a
               >
             </li>
             <li>
-              <a class="block px-4 py-2 hover:bg-emerald-50 hover:text-emerald-600">Electronics</a>
+              <a class="cursor-pointer block px-4 py-2 hover:bg-emerald-50 hover:text-emerald-600"
+                >Electronics</a
+              >
             </li>
           </ul>
         </div>
       </div>
       <a
-        routerLink="/Brands"
+        routerLink="/brands"
         routerLinkActive="text-primary"
         class="font-medium text-gray-700 transition-colors hover:text-emerald-600"
         >Brands</a
@@ -81,37 +83,49 @@
         <i class="fas fa-search text-lg"></i>
       </button>
       <button
-        routerLink="/Wishlist"
+        routerLink="/wishlist"
         routerLinkActive="text-primary"
         class="relative flex h-10 w-10 items-center justify-center rounded-full text-gray-600 transition-all hover:bg-gray-100 hover:text-emerald-600"
       >
         <i class="far fa-heart text-xl"></i>
       </button>
       <button
+        routerLink="/cart"
+        routerLinkActive="text-primary"
         class="relative flex h-10 w-10 items-center justify-center rounded-full text-gray-600 transition-all hover:bg-gray-100 hover:text-emerald-600"
       >
         <i class="fas fa-shopping-cart text-xl"></i>
         <span
           class="absolute right-1 top-1 rounded-full border-2 border-white bg-emerald-600 px-1.5 text-2xs font-bold text-white"
-          >3</span
         >
+          {{ count() }}
+        </span>
       </button>
 
       <div class="hidden sm:flex items-center gap-4 pl-2 md:border-l md:border-gray-200 md:pl-4">
-        <a
-          routerLink="login"
-          routerLinkActive="text-primary"
-          class="flex items-center gap-2 font-medium text-gray-700 transition-colors hover:text-emerald-600"
-        >
-          <i class="far fa-user text-lg"></i> Sign In
-        </a>
-        <a
-          routerLink="register"
-          routerLinkActive="text-primary"
-          class="flex items-center gap-2 font-medium text-gray-700 transition-colors hover:text-emerald-600"
-        >
-          <i class="fas fa-user-plus text-lg"></i> Sign Up
-        </a>
+        @if (logged()) {
+          <a
+            (click)="logOut()"
+            class="cursor-pointer flex items-center gap-2 font-medium text-gray-700 transition-colors hover:text-emerald-600"
+          >
+            <i class="far fa-user text-lg"></i> SignOut
+          </a>
+        } @else {
+          <a
+            routerLink="login"
+            routerLinkActive="text-primary"
+            class="flex items-center gap-2 font-medium text-gray-700 transition-colors hover:text-emerald-600"
+          >
+            <i class="far fa-user text-lg"></i> Sign In
+          </a>
+          <a
+            routerLink="register"
+            routerLinkActive="text-primary"
+            class="flex items-center gap-2 font-medium text-gray-700 transition-colors hover:text-emerald-600"
+          >
+            <i class="fas fa-user-plus text-lg"></i> Sign Up
+          </a>
+        }
       </div>
 
       <!-- dropdown when login -->
@@ -195,7 +209,7 @@
 
   <div class="mb-2 space-y-2">
     <a
-      routerLink="/Wishlist"
+      routerLink="/wishlist"
       routerLinkActive="text-primary"
       class="group flex cursor-pointer items-center gap-1 rounded-xl p-1 transition-colors hover:bg-gray-50"
     >

@@ -1,4 +1,7 @@
+import { CategoryDetailsComponent } from './features/category-details/category-details.component';
+import { BrandDetailsComponent } from './features/brand-details/brand-details.component';
 import { Routes } from '@angular/router';
+import { authGuard } from './core/auth/guards/auth-guard';
 
 export const routes: Routes = [
   {
@@ -11,11 +14,14 @@ export const routes: Routes = [
     title: 'Shop All Products',
     loadComponent: () => import('./features/shop/shop.component').then((m) => m.ShopComponent),
   },
+
   {
-    path: 'categories',
-    title: 'Browse Categories',
+    path: 'categorydetails/:id/:slug',
+    title: 'details Categories',
     loadComponent: () =>
-      import('./features/categories/categories.component').then((m) => m.CategoriesComponent),
+      import('./features/category-details/category-details.component').then(
+        (m) => m.CategoryDetailsComponent,
+      ),
   },
   {
     path: 'brands',
@@ -24,13 +30,24 @@ export const routes: Routes = [
       import('./features/brands/brands.component').then((m) => m.BrandsComponent),
   },
   {
+    path: 'branddetails/:id/:slug',
+    title: 'brand-details',
+    loadComponent: () =>
+      import('./features/brand-details/brand-details.component').then(
+        (m) => m.BrandDetailsComponent,
+      ),
+  },
+  {
     path: 'wishlist',
     title: 'Your Wishlist',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./features/whishlist/whishlist.component').then((m) => m.WhishlistComponent),
   },
   {
     path: 'cart',
+    canActivate: [authGuard],
+
     title: 'Shopping Cart',
     loadComponent: () => import('./features/cart/cart.component').then((m) => m.CartComponent),
   },
@@ -41,13 +58,17 @@ export const routes: Routes = [
       import('./features/details/details.component').then((m) => m.DetailsComponent),
   },
   {
-    path: 'checkout',
+    path: 'checkout/:id',
+    canActivate: [authGuard],
+
     title: 'Secure Checkout',
     loadComponent: () =>
       import('./features/checkaout/checkaout.component').then((m) => m.CheckaoutComponent),
   },
   {
-    path: 'orders',
+    path: 'allorders',
+    canActivate: [authGuard],
+
     title: 'Your Orders',
     loadComponent: () =>
       import('./features/orders/orders.component').then((m) => m.OrdersComponent),

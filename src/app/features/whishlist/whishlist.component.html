@@ -1,1 +1,85 @@
-<p>whishlist works!</p>
+<section class="py-12 bg-[#F9FBFA] min-h-screen">
+  <div class="container mx-auto px-6">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+      <div class="flex items-center gap-4">
+        <div
+          class="bg-red-50 text-red-500 w-14 h-14 flex items-center justify-center rounded-2xl shadow-sm border border-red-100"
+        >
+          <i class="fa-solid fa-heart text-2xl"></i>
+        </div>
+        <div>
+          <h1 class="text-3xl font-black text-gray-900 tracking-tight">My Wishlist</h1>
+          <p class="text-gray-500 font-medium mt-1">Items you've saved for later</p>
+        </div>
+      </div>
+      <div
+        class="bg-white px-6 py-3 rounded-xl border border-gray-200 shadow-sm flex items-center gap-3"
+      >
+        <span class="text-gray-400 font-medium text-sm text-nowrap">Total Saved:</span>
+        <span class="text-[#138D46] font-black text-xl">{{ wishListDetails().length }}</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+      @for (item of wishListDetails(); track item._id) {
+        <div
+          class="group bg-white rounded-[2rem] border border-gray-100 p-5 transition-all duration-300 hover:shadow-2xl hover:shadow-gray-200/50 hover:-translate-y-2 relative"
+        >
+          <button
+            (click)="removeWhishList(item._id)"
+            class="cursor-pointer absolute top-6 right-6 z-10 w-9 h-9 flex items-center justify-center bg-white/90 backdrop-blur-md text-gray-400 hover:text-red-500 rounded-full shadow-md transition-all border border-gray-50"
+          >
+            <i class="fa-solid fa-trash-can text-sm"></i>
+          </button>
+
+          <div
+            class="relative aspect-square rounded-2xl overflow-hidden mb-6 flex items-center justify-center p-4"
+          >
+            <img
+              [src]="item.imageCover"
+              [alt]="item.title"
+              class="w-full h-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-110"
+            />
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex justify-between items-center">
+              <span
+                class="px-3 py-1 bg-green-50 text-[#138D46] text-[10px] font-bold uppercase rounded-lg"
+              >
+                {{ item.category.name }}
+              </span>
+              <div class="flex items-center gap-1 text-orange-400 text-xs font-bold">
+                <i class="fa-solid fa-star"></i>
+                <span>{{ item.ratingsAverage }}</span>
+              </div>
+            </div>
+
+            <h3
+              class="font-bold text-gray-900 text-lg line-clamp-1 group-hover:text-[#138D46] transition-colors leading-tight"
+            >
+              {{ item.title }}
+            </h3>
+
+            <div class="flex items-end justify-between pt-4">
+              <div class="flex items-end justify-between gap-10 pt-2">
+                <p class="text-[15px] text-gray-400 font-bold uppercase tracking-wider mb-0.5">
+                  Price
+                </p>
+                <p class="text-2xl font-black text-gray-900 leading-none">
+                  {{ item.price }} <span class="text-xs font-bold">EGP</span>
+                </p>
+              </div>
+              <!-- 
+              <button
+                class="bg-gray-900 text-white w-12 h-12 rounded-2xl flex items-center justify-center hover:bg-[#138D46] transition-all duration-300 shadow-lg shadow-gray-200 hover:shadow-green-100"
+              >
+                <i class="fa-solid fa-cart-plus text-lg"></i>
+              </button> -->
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

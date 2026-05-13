@@ -3,7 +3,10 @@
     <h2 class="text-3xl font-semibold">Shop By <span class="text-primary"> Category</span></h2>
     <div class="mt-6 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4">
       @for (category of categoriesList(); track category._id) {
-        <div class="shadow rounded p-4 text-center flex flex-col items-center">
+        <div
+          [routerLink]="['/categorydetails', category._id, category.slug]"
+          class="cursor-pointer shadow rounded p-4 text-center flex flex-col items-center"
+        >
           <img [src]="category.image" class="size-25 rounded-full" [alt]="category.name" />
           <h3 class="">{{ category.name }}</h3>
         </div>

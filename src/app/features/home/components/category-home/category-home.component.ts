@@ -1,9 +1,10 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { CategoriesService } from '../../../../core/services/categories.service';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-category-home',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './category-home.component.html',
   styleUrl: './category-home.component.css',
 })

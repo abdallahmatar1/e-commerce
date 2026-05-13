@@ -5,10 +5,10 @@ import { finalize } from 'rxjs';
 
 export const loadingInterceptor: HttpInterceptorFn = (req, next) => {
   const ngxSpinnerService = inject(NgxSpinnerService);
-  ngxSpinnerService.show();
+  ngxSpinnerService.show('main-loadingScreen');
   return next(req).pipe(
     finalize(() => {
-      ngxSpinnerService.hide();
+      ngxSpinnerService.hide('main-loadingScreen');
     }),
   );
 };

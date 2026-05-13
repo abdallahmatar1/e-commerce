@@ -1,0 +1,43 @@
+/* تنسيق الحاوية */
+::ng-deep .ngx-pagination {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  list-style: none !important;
+  gap: 8px !important;
+  margin-top: 40px !important;
+  /* margin-bottom: 40px !important; */
+  padding: 0 !important;
+}
+
+/* تنسيق الأرقام والروابط */
+::ng-deep .ngx-pagination li a,
+::ng-deep .ngx-pagination li button {
+  padding: 8px 16px !important;
+  border-radius: 8px !important;
+  color: #4b5563 !important; /* gray-600 */
+  text-decoration: none !important;
+  transition: all 0.2s !important;
+  cursor: pointer !important;
+}
+
+/* حالة الـ Hover */
+::ng-deep .ngx-pagination li a:hover {
+  background-color: #ecfdf5 !important; /* emerald-50 */
+  color: #059669 !important; /* emerald-600 */
+}
+
+/* الصفحة الحالية (Active) */
+::ng-deep .ngx-pagination .current {
+  background-color: #059669 !important; /* emerald-600 */
+  color: white !important;
+  padding: 8px 16px !important;
+  border-radius: 8px !important;
+  font-weight: bold !important;
+}
+
+/* الزراير المعطلة (Disabled) */
+::ng-deep .ngx-pagination .disabled {
+  color: #d1d5db !important; /* gray-300 */
+  cursor: not-allowed !important;
+}

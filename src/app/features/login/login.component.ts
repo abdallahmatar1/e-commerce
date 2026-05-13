@@ -38,7 +38,8 @@ export class LoginComponent {
           if (res.message == 'success') {
             localStorage.setItem('socialToken', res.token);
             localStorage.setItem('socialUser', JSON.stringify(res.user));
-            this.router.navigate(['/home']);
+            this.authService.isLogged.set(true);
+            this.router.navigate(['/']);
           }
           console.log(res);
         },
